@@ -371,8 +371,8 @@ section[data-testid="stSidebar"] label[data-baseweb="radio"] {{
     display: flex; justify-content: center; align-items: center; transition: all .18s ease; box-shadow: none;
 }}
 section[data-testid="stSidebar"] [role="radiogroup"] > div:nth-child(1) {{ --dot: #5EEAD4; --g: linear-gradient(135deg, #0F766E 0%, #2DD4BF 100%); --sh: rgba(45,212,191,.40); }}
-section[data-testid="stSidebar"] [role="radiogroup"] > div:nth-child(2) {{ --dot: #6EE7B7; --g: linear-gradient(135deg, #047857 0%, #34D399 100%); --sh: rgba(16,185,129,.40); }}
-section[data-testid="stSidebar"] [role="radiogroup"] > div:nth-child(3) {{ --dot: #FDBA74; --g: linear-gradient(135deg, #EA580C 0%, #F59E0B 100%); --sh: rgba(245,158,11,.40); }}
+section[data-testid="stSidebar"] [role="radiogroup"] > div:nth-child(2) {{ --dot: #5EEAD4; --g: linear-gradient(135deg, #0F766E 0%, #2DD4BF 100%); --sh: rgba(45,212,191,.40); }}
+section[data-testid="stSidebar"] [role="radiogroup"] > div:nth-child(3) {{ --dot: #5EEAD4; --g: linear-gradient(135deg, #0F766E 0%, #2DD4BF 100%); --sh: rgba(45,212,191,.40); }}
 section[data-testid="stSidebar"] label[data-testid="stRadioOption"] p,
 section[data-testid="stSidebar"] label[data-baseweb="radio"] p {{ color: #D5EFEA; font-weight: 500; font-size: .95rem; text-align: center; width: auto; }}
 section[data-testid="stSidebar"] label[data-testid="stRadioOption"]:hover,
@@ -529,7 +529,7 @@ label[data-testid="stRadioOption"]:has(input:checked) p, label[data-baseweb="rad
     font-family: 'Poppins', sans-serif; font-size: 1.05rem;
 }}
 .st-key-go_res {{ --g: linear-gradient(135deg, #0F766E, #2DD4BF); --sh: rgba(13,148,136,.35); --hc: #0D9488; }}
-.st-key-go_sens {{ --g: linear-gradient(135deg, #EA580C, #F59E0B); --sh: rgba(245,158,11,.38); --hc: #F59E0B; }}
+.st-key-go_sens {{ --g: linear-gradient(135deg, #0F766E, #2DD4BF); --sh: rgba(13,148,136,.35); --hc: #0D9488; }}
 .st-key-go_res .stButton > button:before {{ content: "1"; }}
 .st-key-go_sens .stButton > button:before {{ content: "2"; }}
 [class*="st-key-go_"] .stButton > button div, [class*="st-key-go_"] .stButton > button p {{
