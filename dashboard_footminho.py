@@ -294,7 +294,7 @@ try:
     _ICON = Image.open(io.BytesIO(base64.b64decode(_ICON_B64)))
 except Exception:  # noqa: BLE001
     _ICON = "👞"
-st.set_page_config(page_title="FootMinho | Custeio", page_icon=_ICON, layout="wide")
+st.set_page_config(page_title="FootMinho | Custeio", page_icon=_ICON, layout="wide", initial_sidebar_state="auto")  # auto: aberta no computador, fechada no telemóvel
 
 BASE_DIR = Path(__file__).resolve().parent
 EXCEL_NAME = "CasoEstudo_FootMinho.xlsx"
@@ -434,7 +434,20 @@ label[data-testid="stRadioOption"]:has(input:checked) p, label[data-baseweb="rad
     background: linear-gradient(90deg, #1D4ED8, #14B8A6) !important; height: 3px; border-radius: 3px;
 }}
 [data-baseweb="tab-border"] {{ background: #C9D9F0; }}
-[data-testid="stToolbar"] {{ visibility: hidden; }}
+/* Setas para abrir/fechar a barra lateral (visíveis, também no telemóvel) */
+[data-testid="stToolbarActions"], [data-testid="stMainMenu"], [data-testid="stAppDeployButton"], [data-testid="stDecoration"] {{ display: none !important; }}
+[data-testid="stSidebarCollapseButton"] {{ opacity: 1 !important; visibility: visible !important; }}
+[data-testid="stSidebarCollapseButton"] button {{ background: rgba(255,255,255,.16); border-radius: 12px; color: #fff; transition: all .15s ease; }}
+[data-testid="stSidebarCollapseButton"] button:hover {{ background: rgba(255,255,255,.30); }}
+[data-testid="stSidebarCollapseButton"] button *, [data-testid="stSidebarCollapseButton"] svg {{ color: #fff !important; fill: #fff; }}
+[data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapsedControl"], [data-testid="collapsedControl"] {{
+    visibility: visible !important; opacity: 1 !important; z-index: 999999; }}
+[data-testid="stExpandSidebarButton"] {{ background: linear-gradient(135deg, #1D4ED8 0%, #0EA5E9 100%) !important; color: #fff !important;
+    border-radius: 12px !important; box-shadow: 0 8px 20px rgba(37,99,235,.40); border: none !important; }}
+[data-testid="stExpandSidebarButton"] *, [data-testid="stExpandSidebarButton"] svg {{ color: #fff !important; fill: #fff; }}
+[data-testid="stSidebarCollapsedControl"] button, [data-testid="collapsedControl"] button {{ background: linear-gradient(135deg, #1D4ED8 0%, #0EA5E9 100%);
+    color: #fff; border-radius: 12px; box-shadow: 0 8px 20px rgba(37,99,235,.40); }}
+@media (max-width: 640px) {{ .block-container {{ padding-top: 4rem; padding-left: 1rem; padding-right: 1rem; }} }}
 
 /* ───────── Hero (Menu) ───────── */
 .hero {{
