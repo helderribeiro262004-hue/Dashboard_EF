@@ -33,9 +33,9 @@ def ensure_theme_config():
     """Cria (ou atualiza) .streamlit/config.toml (tema) na pasta do script. Aplica-se no arranque seguinte."""
     try:
         cfg = Path(__file__).resolve().parent / ".streamlit" / "config.toml"
-        novo = ('[theme]\nbase = "light"\nprimaryColor = "#2563EB"\nbackgroundColor = "#EAF1FB"\n'
+        novo = ('[theme]\nbase = "light"\nprimaryColor = "#0D9488"\nbackgroundColor = "#E8F4F1"\n'
                 'secondaryBackgroundColor = "#FFFFFF"\ntextColor = "#0F172A"\n\n[client]\ntoolbarMode = "minimal"\n')
-        if not cfg.exists() or "4F46E5" in cfg.read_text(encoding="utf-8"):   # cria, ou substitui o tema antigo (roxo)
+        if not cfg.exists() or "0D9488" not in cfg.read_text(encoding="utf-8"):   # cria, ou substitui o tema antigo
             cfg.parent.mkdir(exist_ok=True)
             cfg.write_text(novo, encoding="utf-8")
     except Exception:  # noqa: BLE001
@@ -303,14 +303,14 @@ EXCEL_NAME = "CasoEstudo_FootMinho.xlsx"
 INK = "#0F172A"
 SLATE = "#334155"
 MUTED = "#64748B"
-BG = "#EAF1FB"
-BORDER = "#D5E1F3"
-PRIMARY = "#2563EB"
-PRIMARY_D = "#1E40AF"
-GRAD = "linear-gradient(135deg, #1D4ED8 0%, #0EA5E9 100%)"
-C_TOTAL = "#1E40AF"     # custeio total (azul-escuro)
-C_VAR = "#38BDF8"       # custeio variável (azul-céu)
-C_ABC = "#14B8A6"       # ABC (verde-azulado)
+BG = "#E8F4F1"
+BORDER = "#D3E8E4"
+PRIMARY = "#0D9488"
+PRIMARY_D = "#115E59"
+GRAD = "linear-gradient(135deg, #0F766E 0%, #2DD4BF 100%)"
+C_TOTAL = "#115E59"     # custeio total (verde-azulado escuro)
+C_VAR = "#5EEAD4"       # custeio variável (verde-menta)
+C_ABC = "#F59E0B"       # ABC (âmbar)
 SYS_NAMES = ["Custeio Total", "Custeio Variável", "Custeio ABC"]
 SYS_COLORS = {"Custeio Total": C_TOTAL, "Custeio Variável": C_VAR, "Custeio ABC": C_ABC}
 
@@ -325,10 +325,10 @@ CSS = f"""
 [class*="st-key-go_"] button strong {{ font-family: 'Poppins', 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif; }}
 .stApp {{
     background:
-        radial-gradient(1000px 520px at 100% -5%, rgba(37,99,235,.20), transparent 60%),
-        radial-gradient(800px 520px at -10% 105%, rgba(14,165,233,.14), transparent 55%),
+        radial-gradient(1000px 520px at 100% -5%, rgba(13,148,136,.20), transparent 60%),
+        radial-gradient(800px 520px at -10% 105%, rgba(45,212,191,.14), transparent 55%),
         radial-gradient(700px 420px at 105% 105%, rgba(20,184,166,.13), transparent 60%),
-        linear-gradient(180deg, #E3ECF9 0%, #EEF4FB 100%);
+        linear-gradient(180deg, #E4F3F0 0%, #F0F8F6 100%);
     background-attachment: fixed;
 }}
 header[data-testid="stHeader"] {{ background: transparent; }}
@@ -342,7 +342,7 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 
 /* ───────── Sidebar ───────── */
 section[data-testid="stSidebar"] {{
-    background: linear-gradient(185deg, #0A1F44 0%, #12407A 100%); border-right: none; box-shadow: 4px 0 18px rgba(10,31,68,.20);
+    background: linear-gradient(185deg, #04302D 0%, #0B5D57 100%); border-right: none; box-shadow: 4px 0 18px rgba(10,31,68,.20);
 }}
 section[data-testid="stSidebar"] .block-container {{ padding-top: 1.6rem; animation: none; }}
 section[data-testid="stSidebar"] [data-testid="stFullScreenFrame"], section[data-testid="stSidebar"] [data-testid="stImage"] {{
@@ -354,11 +354,11 @@ section[data-testid="stSidebar"] [data-testid="stImage"] img {{
     margin: 0 auto;
 }}
 .sb-title {{ font-size: 1.5rem; font-weight: 700; color: #fff; margin: 1.2rem 0 .1rem 0; letter-spacing: -.01em; text-align: center; }}
-.sb-sub {{ font-size: .78rem; color: #A9C4E8; margin-bottom: 1.2rem; letter-spacing: .02em; text-align: center;
+.sb-sub {{ font-size: .78rem; color: #A7D9D1; margin-bottom: 1.2rem; letter-spacing: .02em; text-align: center;
           padding-bottom: 1.1rem; border-bottom: 1px solid rgba(255,255,255,.16); }}
-.sb-label {{ font-size: .68rem; color: #8FB2DE; text-transform: uppercase; letter-spacing: .16em; margin-bottom: .5rem; font-weight: 700; text-align: center; }}
+.sb-label {{ font-size: .68rem; color: #8CCFC5; text-transform: uppercase; letter-spacing: .16em; margin-bottom: .5rem; font-weight: 700; text-align: center; }}
 .sb-foot {{ margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.16); text-align: center;
-           font-size: .76rem; color: #8FB2DE; line-height: 1.6; }}
+           font-size: .76rem; color: #8CCFC5; line-height: 1.6; }}
 
 /* Navegação (rádio vertical da sidebar) */
 section[data-testid="stSidebar"] [role="radiogroup"] {{
@@ -370,16 +370,16 @@ section[data-testid="stSidebar"] label[data-baseweb="radio"] {{
     width: 100%; box-sizing: border-box; padding: .8rem 1rem; border-radius: 12px; margin: 0; background: rgba(255,255,255,.06);
     display: flex; justify-content: center; align-items: center; transition: all .18s ease; box-shadow: none;
 }}
-section[data-testid="stSidebar"] [role="radiogroup"] > div:nth-child(1) {{ --dot: #7DD3FC; --g: linear-gradient(135deg, #1D4ED8 0%, #0EA5E9 100%); --sh: rgba(14,165,233,.40); }}
-section[data-testid="stSidebar"] [role="radiogroup"] > div:nth-child(2) {{ --dot: #5EEAD4; --g: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%); --sh: rgba(20,184,166,.40); }}
+section[data-testid="stSidebar"] [role="radiogroup"] > div:nth-child(1) {{ --dot: #5EEAD4; --g: linear-gradient(135deg, #0F766E 0%, #2DD4BF 100%); --sh: rgba(45,212,191,.40); }}
+section[data-testid="stSidebar"] [role="radiogroup"] > div:nth-child(2) {{ --dot: #6EE7B7; --g: linear-gradient(135deg, #047857 0%, #34D399 100%); --sh: rgba(16,185,129,.40); }}
 section[data-testid="stSidebar"] [role="radiogroup"] > div:nth-child(3) {{ --dot: #FDBA74; --g: linear-gradient(135deg, #EA580C 0%, #F59E0B 100%); --sh: rgba(245,158,11,.40); }}
 section[data-testid="stSidebar"] label[data-testid="stRadioOption"] p,
-section[data-testid="stSidebar"] label[data-baseweb="radio"] p {{ color: #DCE8F8; font-weight: 500; font-size: .95rem; text-align: center; width: auto; }}
+section[data-testid="stSidebar"] label[data-baseweb="radio"] p {{ color: #D5EFEA; font-weight: 500; font-size: .95rem; text-align: center; width: auto; }}
 section[data-testid="stSidebar"] label[data-testid="stRadioOption"]:hover,
 section[data-testid="stSidebar"] label[data-baseweb="radio"]:hover {{ background: rgba(255,255,255,.13); transform: translateX(2px); }}
 section[data-testid="stSidebar"] label[data-testid="stRadioOption"]:has(input:checked),
 section[data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked) {{
-    background: var(--g, {GRAD}); box-shadow: 0 8px 20px var(--sh, rgba(14,165,233,.40));
+    background: var(--g, {GRAD}); box-shadow: 0 8px 20px var(--sh, rgba(45,212,191,.40));
 }}
 section[data-testid="stSidebar"] label[data-testid="stRadioOption"]:has(input:checked) p,
 section[data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked) p {{ color: #fff; font-weight: 700; }}
@@ -388,7 +388,7 @@ section[data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked) 
 label[data-testid="stRadioOption"] > div > div:first-child,
 label[data-baseweb="radio"] > div:first-child {{ display: none; }}
 [role="radiogroup"] {{
-    background: #D6E4F7; padding: .3rem; border-radius: 14px; gap: .2rem; display: inline-flex; flex-wrap: wrap;
+    background: #D3EAE5; padding: .3rem; border-radius: 14px; gap: .2rem; display: inline-flex; flex-wrap: wrap;
 }}
 label[data-testid="stRadioOption"], label[data-baseweb="radio"] {{
     padding: .5rem 1.1rem; border-radius: 11px; margin: 0; transition: all .15s ease; cursor: pointer;
@@ -403,25 +403,25 @@ label[data-testid="stRadioOption"]:has(input:checked) p, label[data-baseweb="rad
 /* ───────── Botões ───────── */
 .stButton > button {{
     background: {GRAD}; color: #fff; border: none; border-radius: 12px;
-    padding: .65rem 1.4rem; font-weight: 600; letter-spacing: .01em; box-shadow: 0 8px 20px rgba(37,99,235,.30);
+    padding: .65rem 1.4rem; font-weight: 600; letter-spacing: .01em; box-shadow: 0 8px 20px rgba(13,148,136,.30);
     transition: all .18s ease;
 }}
 .stButton > button p {{ color: #fff; font-weight: 600; }}
-.stButton > button:hover {{ transform: translateY(-2px); box-shadow: 0 12px 26px rgba(37,99,235,.42); border: none; color: #fff; }}
+.stButton > button:hover {{ transform: translateY(-2px); box-shadow: 0 12px 26px rgba(13,148,136,.42); border: none; color: #fff; }}
 .stButton > button:active {{ transform: translateY(0); }}
 .stButton > button:focus:not(:active) {{ border: none; color: #fff; }}
 
 /* ───────── Campos ───────── */
 [data-baseweb="select"] > div {{
-    border-radius: 14px; border: 1px solid #C3D4EE; background: #fff; min-height: 52px;
+    border-radius: 14px; border: 1px solid #BFDCD6; background: #fff; min-height: 52px;
     box-shadow: 0 2px 8px rgba(15,23,42,.05);
 }}
-[data-baseweb="select"] > div:hover {{ border-color: {PRIMARY}; box-shadow: 0 0 0 3px rgba(37,99,235,.12); }}
+[data-baseweb="select"] > div:hover {{ border-color: {PRIMARY}; box-shadow: 0 0 0 3px rgba(13,148,136,.12); }}
 [data-testid="stNumberInputContainer"], [data-testid="stNumberInput"] [data-baseweb="input"] {{
-    border-radius: 12px; border: 1px solid #C3D4EE; background: #fff; box-shadow: 0 2px 8px rgba(15,23,42,.05);
+    border-radius: 12px; border: 1px solid #BFDCD6; background: #fff; box-shadow: 0 2px 8px rgba(15,23,42,.05);
 }}
 [data-testid="stNumberInputContainer"]:focus-within, [data-testid="stNumberInput"] [data-baseweb="input"]:focus-within {{
-    border-color: {PRIMARY}; box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+    border-color: {PRIMARY}; box-shadow: 0 0 0 3px rgba(13,148,136,.15);
 }}
 [data-testid="stNumberInput"] input {{ background: transparent; }}
 [data-testid="stNumberInput"] label p {{ font-weight: 600; color: {SLATE}; }}
@@ -431,9 +431,9 @@ label[data-testid="stRadioOption"]:has(input:checked) p, label[data-baseweb="rad
 [role="tab"] p {{ font-weight: 600; color: {MUTED}; }}
 [role="tab"][aria-selected="true"] p {{ color: {PRIMARY}; }}
 .react-aria-SelectionIndicator, [data-baseweb="tab-highlight"] {{
-    background: linear-gradient(90deg, #1D4ED8, #14B8A6) !important; height: 3px; border-radius: 3px;
+    background: linear-gradient(90deg, #0F766E, #14B8A6) !important; height: 3px; border-radius: 3px;
 }}
-[data-baseweb="tab-border"] {{ background: #C9D9F0; }}
+[data-baseweb="tab-border"] {{ background: #C5E0DA; }}
 /* Setas para abrir/fechar a barra lateral (visíveis, também no telemóvel) */
 [data-testid="stToolbarActions"], [data-testid="stMainMenu"], [data-testid="stAppDeployButton"], [data-testid="stDecoration"] {{ display: none !important; }}
 [data-testid="stSidebarCollapseButton"] {{ opacity: 1 !important; visibility: visible !important; }}
@@ -442,61 +442,61 @@ label[data-testid="stRadioOption"]:has(input:checked) p, label[data-baseweb="rad
 [data-testid="stSidebarCollapseButton"] button *, [data-testid="stSidebarCollapseButton"] svg {{ color: #fff !important; fill: #fff; }}
 [data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapsedControl"], [data-testid="collapsedControl"] {{
     visibility: visible !important; opacity: 1 !important; z-index: 999999; }}
-[data-testid="stExpandSidebarButton"] {{ background: linear-gradient(135deg, #1D4ED8 0%, #0EA5E9 100%) !important; color: #fff !important;
-    border-radius: 12px !important; box-shadow: 0 8px 20px rgba(37,99,235,.40); border: none !important; }}
+[data-testid="stExpandSidebarButton"] {{ background: linear-gradient(135deg, #0F766E 0%, #2DD4BF 100%) !important; color: #fff !important;
+    border-radius: 12px !important; box-shadow: 0 8px 20px rgba(13,148,136,.40); border: none !important; }}
 [data-testid="stExpandSidebarButton"] *, [data-testid="stExpandSidebarButton"] svg {{ color: #fff !important; fill: #fff; }}
-[data-testid="stSidebarCollapsedControl"] button, [data-testid="collapsedControl"] button {{ background: linear-gradient(135deg, #1D4ED8 0%, #0EA5E9 100%);
-    color: #fff; border-radius: 12px; box-shadow: 0 8px 20px rgba(37,99,235,.40); }}
+[data-testid="stSidebarCollapsedControl"] button, [data-testid="collapsedControl"] button {{ background: linear-gradient(135deg, #0F766E 0%, #2DD4BF 100%);
+    color: #fff; border-radius: 12px; box-shadow: 0 8px 20px rgba(13,148,136,.40); }}
 @media (max-width: 640px) {{ .block-container {{ padding-top: 4rem; padding-left: 1rem; padding-right: 1rem; }} }}
 
 /* ───────── Hero (Menu) ───────── */
 .hero {{
     position: relative; overflow: hidden; color: #fff; padding: 2.6rem 2.8rem; border-radius: 24px; margin-bottom: 1.8rem;
     background:
-        radial-gradient(circle at 90% 10%, rgba(125,211,252,.50) 0, rgba(125,211,252,0) 42%),
+        radial-gradient(circle at 90% 10%, rgba(94,234,212,.50) 0, rgba(94,234,212,0) 42%),
         radial-gradient(circle at 65% 125%, rgba(20,184,166,.45) 0, rgba(20,184,166,0) 45%),
-        linear-gradient(135deg, #0A1F4D 0%, #1A47B8 55%, #2F7CF6 100%);
-    box-shadow: 0 20px 50px rgba(30,64,175,.30);
+        linear-gradient(135deg, #052E2B 0%, #0F766E 55%, #2DD4BF 100%);
+    box-shadow: 0 20px 50px rgba(15,118,110,.30);
 }}
 .hero h1 {{ color: #fff !important; font-size: 2.35rem; font-weight: 800; margin: .7rem 0 .6rem 0 !important; padding: 0 !important;
            letter-spacing: -.02em; line-height: 1.15; }}
-.hero p {{ color: #DBEAFE; margin: 0; font-size: 1.02rem; width: 100%; line-height: 1.6; }}
+.hero p {{ color: #CCFBF1; margin: 0; font-size: 1.02rem; width: 100%; line-height: 1.6; }}
 .badge {{ display: inline-block; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.24);
-         color: #E0F2FE; padding: .28rem .8rem; border-radius: 999px; font-size: .74rem; font-weight: 600;
+         color: #CCFBF1; padding: .28rem .8rem; border-radius: 999px; font-size: .74rem; font-weight: 600;
          letter-spacing: .04em; margin-right: .4rem; backdrop-filter: blur(4px); }}
 
 /* ───────── Cabeçalho de página (banner) ───────── */
 .banner {{
-    position: relative; overflow: hidden; background: linear-gradient(115deg, #0A1F4D 0%, #1A5CC8 100%);
-    border-radius: 20px; padding: 1.9rem 2.2rem; margin: .2rem 0 1.8rem 0; box-shadow: 0 16px 40px rgba(26,92,200,.28);
+    position: relative; overflow: hidden; background: linear-gradient(115deg, #052E2B 0%, #0D9488 100%);
+    border-radius: 20px; padding: 1.9rem 2.2rem; margin: .2rem 0 1.8rem 0; box-shadow: 0 16px 40px rgba(13,148,136,.28);
 }}
 .banner:before, .banner:after {{ content: ""; position: absolute; border-radius: 50%; pointer-events: none; }}
 .banner:before {{ width: 280px; height: 280px; right: -70px; top: -120px; background: rgba(255,255,255,.07); }}
-.banner:after {{ width: 170px; height: 170px; right: 130px; bottom: -100px; background: rgba(125,211,252,.20); }}
-.banner.teal {{ background: linear-gradient(115deg, #0A1F4D 0%, #0E8A9B 100%); box-shadow: 0 16px 40px rgba(14,138,155,.28); }}
+.banner:after {{ width: 170px; height: 170px; right: 130px; bottom: -100px; background: rgba(94,234,212,.20); }}
+.banner.teal {{ background: linear-gradient(115deg, #052E2B 0%, #059669 100%); box-shadow: 0 16px 40px rgba(5,150,105,.28); }}
 .banner.teal:after {{ background: rgba(94,234,212,.24); }}
-.banner.warm {{ background: linear-gradient(115deg, #0A1F4D 0%, #1A5CC8 75%, #3B82F6 100%); }}
-.banner.warm:after {{ background: rgba(34,211,238,.28); }}
+.banner.warm {{ background: linear-gradient(115deg, #052E2B 0%, #0D9488 75%, #14B8A6 100%); }}
+.banner.warm:after {{ background: rgba(167,243,208,.26); }}
 .banner.teal .tag {{ color: #99F6E4; }}
-.banner.warm .tag {{ color: #BAE6FD; }}
-.banner .tag {{ position: relative; display: inline-block; color: #BAE6FD; background: rgba(255,255,255,.10);
+.banner.warm .tag {{ color: #99F6E4; }}
+.banner .tag {{ position: relative; display: inline-block; color: #99F6E4; background: rgba(255,255,255,.10);
                border: 1px solid rgba(255,255,255,.20); border-radius: 999px; padding: .25rem .8rem; font-size: .7rem;
                font-weight: 700; letter-spacing: .16em; text-transform: uppercase; margin-bottom: .8rem; }}
 .banner h1 {{ position: relative; color: #fff !important; font-size: 2.05rem; font-weight: 800; letter-spacing: -.02em;
              margin: 0 !important; padding: 0 !important; line-height: 1.15; }}
-.banner p {{ position: relative; color: #DBEAFE; font-size: .96rem; line-height: 1.65; margin: .8rem 0 0 0; }}
+.banner p {{ position: relative; color: #CCFBF1; font-size: .96rem; line-height: 1.65; margin: .8rem 0 0 0; }}
 
 .sec-title {{ font-size: 1.12rem; font-weight: 700; color: {INK}; margin: 2.1rem 0 .8rem 0; display: flex; align-items: center; gap: .6rem; }}
-.sec-title:before {{ content: ""; width: 6px; height: 22px; border-radius: 4px; background: linear-gradient(180deg, #1D4ED8, #14B8A6); }}
+.sec-title:before {{ content: ""; width: 6px; height: 22px; border-radius: 4px; background: linear-gradient(180deg, #0F766E, #14B8A6); }}
 .sec-center {{ display: flex; align-items: center; justify-content: center; gap: 1.2rem; color: {INK}; font-size: .92rem; font-weight: 800;
               letter-spacing: .22em; text-transform: uppercase; margin: 2.6rem 0 1.4rem 0; }}
 .sec-center:before, .sec-center:after {{ content: ""; flex: 1; height: 2px; border-radius: 2px; }}
-.sec-center:before {{ background: linear-gradient(90deg, rgba(37,99,235,0), #5B8DEF); }}
+.sec-center:before {{ background: linear-gradient(90deg, rgba(13,148,136,0), #0D9488); }}
 .sec-center:after {{ background: linear-gradient(270deg, rgba(20,184,166,0), #2DD4BF); }}
 
 /* ───────── Cartões de texto ───────── */
-.card {{ --a1: #1D4ED8; --a2: #0EA5E9; position: relative; overflow: hidden; background: linear-gradient(160deg, #FFFFFF 0%, #F3F8FF 100%);
-        border: 1px solid {BORDER}; border-radius: 20px; padding: 1.8rem 2rem; box-shadow: 0 8px 30px rgba(30,64,175,.09); height: 100%; }}
+.card {{ --a1: #0F766E; --a2: #2DD4BF; position: relative; overflow: hidden; background: linear-gradient(160deg, #FFFFFF 0%, #F2FBF9 100%);
+        border: 1px solid {BORDER}; border-radius: 20px; padding: 1.8rem 2rem; box-shadow: 0 8px 30px rgba(15,118,110,.09); height: 100%; }}
 .card:before {{ content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: linear-gradient(90deg, var(--a1), var(--a2)); }}
 .card.teal {{ --a1: #0F766E; --a2: #2DD4BF; }}
 .card .ch {{ display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 1.3rem; }}
@@ -504,15 +504,15 @@ label[data-testid="stRadioOption"]:has(input:checked) p, label[data-baseweb="rad
                  background: linear-gradient(135deg, var(--a1), var(--a2)); color: #fff; box-shadow: 0 10px 22px rgba(15,23,42,.22); margin-bottom: .85rem; }}
 .card .ch .ico svg {{ width: 27px; height: 27px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }}
 .card .ch .tt {{ font-size: 1.2rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
-                background: linear-gradient(120deg, #0A1F4D, var(--a1)); -webkit-background-clip: text; background-clip: text;
-                -webkit-text-fill-color: transparent; color: #0A1F4D; }}
+                background: linear-gradient(120deg, #052E2B, var(--a1)); -webkit-background-clip: text; background-clip: text;
+                -webkit-text-fill-color: transparent; color: #052E2B; }}
 .card .ch .bar {{ width: 58px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--a1), var(--a2)); margin-top: .75rem; }}
 .card p {{ margin: 0 0 .8rem 0; color: {SLATE}; line-height: 1.7; font-size: .94rem; }}
 .card p b {{ color: {INK}; }}
 
 /* Lista da equipa (simples, sem caixas) */
 .team {{ max-width: 560px; margin: 0 auto; }}
-.team .tm {{ display: flex; justify-content: space-between; align-items: baseline; padding: .8rem .2rem; border-bottom: 1px solid #BFD2EE; }}
+.team .tm {{ display: flex; justify-content: space-between; align-items: baseline; padding: .8rem .2rem; border-bottom: 1px solid #BBDDD6; }}
 .team .tm:last-child {{ border-bottom: none; }}
 .team .tn {{ color: {INK}; font-weight: 600; font-size: 1rem; }}
 .team .tc {{ color: {MUTED}; font-size: .88rem; font-variant-numeric: tabular-nums; letter-spacing: .03em; }}
@@ -521,14 +521,14 @@ label[data-testid="stRadioOption"]:has(input:checked) p, label[data-baseweb="rad
 [class*="st-key-go_"] .stButton > button {{
     position: relative; width: 100%; min-height: 128px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start;
     text-align: left; background: #fff; color: {INK}; border: 1px solid {BORDER}; border-radius: 18px; padding: 1.25rem 1.4rem 1.1rem 4.6rem;
-    box-shadow: 0 8px 26px rgba(30,64,175,.08); letter-spacing: 0; transition: all .2s ease;
+    box-shadow: 0 8px 26px rgba(15,118,110,.08); letter-spacing: 0; transition: all .2s ease;
 }}
 [class*="st-key-go_"] .stButton > button:before {{
     content: ""; position: absolute; left: 1.4rem; top: 1.25rem; width: 42px; height: 42px; border-radius: 14px; color: #fff; font-weight: 800;
     display: flex; align-items: center; justify-content: center; background: var(--g); box-shadow: 0 8px 18px var(--sh);
     font-family: 'Poppins', sans-serif; font-size: 1.05rem;
 }}
-.st-key-go_res {{ --g: linear-gradient(135deg, #1D4ED8, #0EA5E9); --sh: rgba(37,99,235,.35); --hc: #2563EB; }}
+.st-key-go_res {{ --g: linear-gradient(135deg, #0F766E, #2DD4BF); --sh: rgba(13,148,136,.35); --hc: #0D9488; }}
 .st-key-go_sens {{ --g: linear-gradient(135deg, #EA580C, #F59E0B); --sh: rgba(245,158,11,.38); --hc: #F59E0B; }}
 .st-key-go_res .stButton > button:before {{ content: "1"; }}
 .st-key-go_sens .stButton > button:before {{ content: "2"; }}
@@ -537,13 +537,13 @@ label[data-testid="stRadioOption"]:has(input:checked) p, label[data-baseweb="rad
 [class*="st-key-go_"] .stButton > button p {{ color: {SLATE}; font-weight: 500; font-size: .92rem; line-height: 1.6; margin: 0 0 .35rem 0; text-align: left; }}
 [class*="st-key-go_"] .stButton > button p strong {{ display: block; color: {INK}; font-size: 1.05rem; font-weight: 700; margin-bottom: .25rem; }}
 [class*="st-key-go_"] .stButton > button:after {{ content: "Abrir página  →"; color: var(--hc); font-weight: 700; font-size: .82rem; margin-top: auto; padding-top: .3rem; }}
-[class*="st-key-go_"] .stButton > button:hover {{ transform: translateY(-4px); box-shadow: 0 16px 36px rgba(30,64,175,.16); border: 1px solid var(--hc); color: {INK}; }}
+[class*="st-key-go_"] .stButton > button:hover {{ transform: translateY(-4px); box-shadow: 0 16px 36px rgba(15,118,110,.16); border: 1px solid var(--hc); color: {INK}; }}
 [class*="st-key-go_"] .stButton > button:focus:not(:active) {{ border: 1px solid var(--hc); color: {INK}; }}
 
 /* ───────── Indicadores (KPI) ───────── */
 .kpi {{ position: relative; overflow: hidden; background: #fff; border: 1px solid {BORDER}; border-radius: 20px;
-       padding: 1.3rem 1.4rem 1.2rem 1.4rem; box-shadow: 0 6px 28px rgba(30,64,175,.08); transition: all .2s ease; }}
-.kpi:hover {{ transform: translateY(-3px); box-shadow: 0 14px 34px rgba(30,64,175,.14); }}
+       padding: 1.3rem 1.4rem 1.2rem 1.4rem; box-shadow: 0 6px 28px rgba(15,118,110,.08); transition: all .2s ease; }}
+.kpi:hover {{ transform: translateY(-3px); box-shadow: 0 14px 34px rgba(15,118,110,.14); }}
 .kpi:after {{ content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: var(--c); }}
 .kpi .top {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: .9rem; }}
 .kpi .l {{ color: {MUTED}; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }}
@@ -555,34 +555,34 @@ label[data-testid="stRadioOption"]:has(input:checked) p, label[data-baseweb="rad
 .pill {{ display: inline-block; padding: .22rem .65rem; border-radius: 999px; font-size: .76rem; font-weight: 700; }}
 .pill.pos {{ background: #DCFCE7; color: #15803D; }}
 .pill.neg {{ background: #FEE2E2; color: #B91C1C; }}
-.pill.neu {{ background: #EAF0FA; color: {MUTED}; }}
+.pill.neu {{ background: #E6F3F0; color: {MUTED}; }}
 
 /* ───────── Tabelas ───────── */
-.tbl-wrap {{ overflow-x: auto; border: 1px solid {BORDER}; border-top: 5px solid #1D63D8; border-radius: 18px; background: #fff;
-            box-shadow: 0 8px 30px rgba(30,64,175,.09); }}
+.tbl-wrap {{ overflow-x: auto; border: 1px solid {BORDER}; border-top: 5px solid #0D9488; border-radius: 18px; background: #fff;
+            box-shadow: 0 8px 30px rgba(15,118,110,.09); }}
 table.t {{ border-collapse: collapse; width: 100%; font-size: .9rem; }}
-table.t th {{ background: #0F2A5C; color: #fff; padding: .85rem 1rem; text-align: right; font-weight: 600; white-space: nowrap;
+table.t th {{ background: #0B3F3B; color: #fff; padding: .85rem 1rem; text-align: right; font-weight: 600; white-space: nowrap;
              font-size: .8rem; letter-spacing: .04em; }}
 table.t th:first-child {{ text-align: left; }}
-table.t td {{ padding: .62rem 1rem; border-bottom: 1px solid #E8EFFA; text-align: right; white-space: nowrap;
+table.t td {{ padding: .62rem 1rem; border-bottom: 1px solid #E3F1EE; text-align: right; white-space: nowrap;
              color: {SLATE}; font-variant-numeric: tabular-nums; }}
 table.t td:first-child {{ text-align: left; color: {INK}; font-weight: 500; }}
-table.t tbody tr:hover td {{ background: #F1F7FF; }}
-table.t tr.b td {{ font-weight: 700; background: #E1EDFC; color: {INK}; }}
-table.t tr.b:hover td {{ background: #D5E6FA; }}
+table.t tbody tr:hover td {{ background: #EEF9F7; }}
+table.t tr.b td {{ font-weight: 700; background: #DDF3EF; color: {INK}; }}
+table.t tr.b:hover td {{ background: #C9EBE5; }}
 table.t tr.sec td {{ background: #E3F6F4; color: #0F766E; font-weight: 700; text-align: left; font-size: .8rem;
                     letter-spacing: .08em; text-transform: uppercase; }}
 table.t td.neg {{ color: #DC2626; }}
 table.t td.pos {{ color: #15803D; font-weight: 600; }}
-table.t td.na {{ color: #B6C5DC; }}
+table.t td.na {{ color: #B3D1CB; }}
 table.t td.sysname {{ font-weight: 600; }}
 .legend-dot {{ display: inline-block; width: 11px; height: 11px; border-radius: 4px; margin-right: 9px; }}
 
-[data-testid="stPlotlyChart"] {{ position: relative; overflow: hidden; background: linear-gradient(160deg, #FFFFFF 0%, #F3F8FF 100%);
+[data-testid="stPlotlyChart"] {{ position: relative; overflow: hidden; background: linear-gradient(160deg, #FFFFFF 0%, #F2FBF9 100%);
                                 border: 1px solid {BORDER}; border-radius: 20px; padding: 1rem .8rem .2rem .8rem;
-                                box-shadow: 0 8px 30px rgba(30,64,175,.09); }}
+                                box-shadow: 0 8px 30px rgba(15,118,110,.09); }}
 [data-testid="stPlotlyChart"]:before {{ content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px;
-                                       background: linear-gradient(90deg, #1D4ED8, #0EA5E9 40%, #14B8A6 70%, #F59E0B); z-index: 2; }}
+                                       background: linear-gradient(90deg, #0F766E, #2DD4BF 40%, #14B8A6 70%, #F59E0B); z-index: 2; }}
 .note {{ color: {MUTED}; font-size: .85rem; line-height: 1.5; }}
 </style>
 """
@@ -944,8 +944,8 @@ ICONS = {
     "pct": '<svg viewBox="0 0 24 24"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>',
 }
 KPI_TONES = {  # cor principal, fundo do ícone
-    "t1": ("#2563EB", "#DBEAFE"),
-    "t2": ("#0EA5A4", "#D5F5F3"),
+    "t1": ("#0D9488", "#CCFBF1"),
+    "t2": ("#10B981", "#D1FAE5"),
     "t3": ("#F59E0B", "#FEF3C7"),
     "t4": ("#F97316", "#FFEDD5"),
 }
@@ -1070,7 +1070,7 @@ def style_fig(fig, title, height=430):
         hoverlabel=dict(bgcolor="#0F172A", font=dict(color="#fff", family="Plus Jakarta Sans, Segoe UI, Arial")),
     )
     fig.update_xaxes(title=None, showgrid=False, automargin=True, linecolor="#CBD5E1", tickfont=dict(size=13, color=INK))
-    fig.update_yaxes(gridcolor="#EEF1F8", zeroline=True, zerolinecolor="#94A3B8", zerolinewidth=1.2)
+    fig.update_yaxes(gridcolor="#EAF2F0", zeroline=True, zerolinecolor="#94A3B8", zerolinewidth=1.2)
     try:
         fig.update_traces(marker_cornerradius=7)
     except Exception:  # noqa: BLE001  (versões antigas do Plotly)
